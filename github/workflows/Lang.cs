@@ -51,6 +51,14 @@ public static class L
         ["baseGame"] = new[] { "Base game", "Juego base", "Jeu de base", "ベースゲーム", "Basisspiel" },
         ["update"] = new[] { "Update", "Update", "Mise à jour", "アップデート", "Update" },
         ["dlc"] = new[] { "DLC", "DLC", "DLC", "DLC", "DLC" },
+        ["fileGuide"] = new[]
+        {
+            "For one title: choose its base NSP as Base, the newest update NSP as Update, and each DLC NSP as DLC. If they are inside one combined NX/NUP package, add that package as Base instead.",
+            "Para un título: elige el NSP base como Base, el update más reciente como Update y cada NSP de DLC como DLC. Si están dentro de un paquete NX/NUP combinado, añade ese paquete como Base.",
+            "Pour un titre : choisissez le NSP de base comme Base, le NSP de mise à jour le plus récent comme Update et chaque NSP DLC comme DLC. S’ils sont dans un paquet NX/NUP combiné, ajoutez ce paquet comme Base.",
+            "1つのタイトルでは、ベース NSP を Base、最新アップデート NSP を Update、各 DLC NSP を DLC に指定します。NX/NUP 統合パッケージの場合は、そのパッケージを Base に追加してください。",
+            "Für einen Titel: Wähle die Basis-NSP als Basis, die neueste Update-NSP als Update und jede DLC-NSP als DLC. Bei einem kombinierten NX/NUP-Paket füge dieses Paket als Basis hinzu."
+        },
         ["add"] = new[] { "Add...", "Añadir...", "Ajouter...", "追加...", "Hinzufügen..." },
         ["remove"] = new[] { "Remove", "Quitar", "Retirer", "削除", "Entfernen" },
         ["clearList"] = new[] { "Clear", "Vaciar", "Vider", "クリア", "Leeren" },

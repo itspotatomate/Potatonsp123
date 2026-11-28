@@ -31,7 +31,7 @@ public class MainActivity : Activity
     private readonly List<(AUri uri, string name)> _dlc = new();
 
     // Views
-    private TextView _title, _sectionKeys, _sectionFiles, _sectionOut, _sectionOpts, _baseLabel, _updateLabel, _dlcLabel, _keysStatus, _accessStatus;
+    private TextView _title, _sectionKeys, _sectionFiles, _fileGuide, _sectionOut, _sectionOpts, _baseLabel, _updateLabel, _dlcLabel, _keysStatus, _accessStatus;
     private Button _langBtn, _prodBtn, _titleBtn, _baseBtn, _updateBtn, _dlcBtn, _clearBtn, _accessBtn, _goBtn;
     private CheckBox _cExe, _cRom, _cNacp, _cDlc;
     private EditText _out;
@@ -124,6 +124,7 @@ public class MainActivity : Activity
         _keysStatus = AddInfo(root);
 
         _sectionFiles = Section(root);
+        _fileGuide = AddInfo(root);
         _baseBtn = AddButton(root, (_, _) => Pick(ReqBase));
         _baseLabel = AddInfo(root);
         _updateBtn = AddButton(root, (_, _) => Pick(ReqUpdate));
@@ -207,6 +208,7 @@ public class MainActivity : Activity
         _prodBtn.Text = S("Import prod.keys…");
         _titleBtn.Text = S("Import ") + L.T("titleKeysOpt") + "…";
         _sectionFiles.Text = S("Files (NSP / NSZ / XCI / XCZ / NUP)");
+        _fileGuide.Text = L.T("fileGuide");
         _baseBtn.Text = L.T("baseGame") + " — " + L.T("add");
         _updateBtn.Text = L.T("update") + " — " + L.T("add");
         _dlcBtn.Text = L.T("dlc") + " — " + L.T("add");

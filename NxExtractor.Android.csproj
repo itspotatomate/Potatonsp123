@@ -12,17 +12,20 @@
     <AssemblyName>NxExtractor.Android</AssemblyName>
 
     <ApplicationId>com.nxextractor.android</ApplicationId>
-    <ApplicationVersion>1</ApplicationVersion>
-    <ApplicationDisplayVersion>1.8.1</ApplicationDisplayVersion>
+    <ApplicationVersion>2</ApplicationVersion>
+    <ApplicationDisplayVersion>1.8.2</ApplicationDisplayVersion>
 
     <AndroidPackageFormat>apk</AndroidPackageFormat>
-    <RuntimeIdentifiers>android-arm64;android-x64</RuntimeIdentifiers>
+    <!-- Most current phones use arm64. Removing the emulator/x86-64 payload substantially reduces APK size. -->
+    <RuntimeIdentifiers>android-arm64</RuntimeIdentifiers>
 
     <!-- LibHac does some reflection-free but type-heavy work; skip the trimmer to be safe. -->
     <PublishTrimmed>false</PublishTrimmed>
     <AndroidLinkMode>None</AndroidLinkMode>
     <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
     <RunAOTCompilation>false</RunAOTCompilation>
+    <AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
+    <AndroidUseInterpreter>false</AndroidUseInterpreter>
   </PropertyGroup>
 
   <ItemGroup>
