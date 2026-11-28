@@ -1,1 +1,44 @@
+name: Build APK
 
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: microsoft
+          java-version: 17
+
+      - name: Install Android workload
+        run: dotnet workload install android
+
+      - name: Create a signing key for this build
+        run: |
+          PASS=$(openssl rand -hex 16)
+          echo "KS_PASS=$PASS" >> "$GITHUB_ENV"
+          keytool -genkeypair -keystore ci.keystore -alias nx -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass "$PASS" -keypass "$PASS" -dname "CN=NxExtractor"
+
+      - name: Publish APK
+        run: |
+          dotnet publish NxExtractor.Android.csproj -c Release -f net10.0-android \
+            -p:AndroidSdkDirectory="$ANDROID_HOME" -p:AcceptAndroidSDKLicenses=True \
+            -p:AndroidKeyStore=true -p:AndroidSigningKeyStore="$PWD/ci.keystore" \
+            -p:AndroidSigningKeyAlias=nx -p:AndroidSigningKeyPass="env:KS_PASS" -p:AndroidSigningStorePass="env:KS_PASS" \
+            -o dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NxExtractor-android
+          path: dist/*-Signed.apk
