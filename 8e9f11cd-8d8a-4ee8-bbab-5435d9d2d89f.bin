@@ -1,0 +1,6 @@
+cd Potatonsp
+mkdir -p .github/workflows
+git mv build.yml .github/workflows/build.yml
+git add .github/workflows/build.yml
+git commit -m "Add APK build workflow"
+git push origin main
