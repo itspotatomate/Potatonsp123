@@ -10,11 +10,11 @@ public sealed class AndroidProgress : IProgressReport
     public const int Max = 1000;
 
     private readonly Activity _owner;
-    private readonly ProgressBar _bar;
+    private readonly Android.Widget.ProgressBar _bar;
     private long _total, _value;
     private int _shown = -1;
 
-    public AndroidProgress(Activity owner, ProgressBar bar) { _owner = owner; _bar = bar; }
+    public AndroidProgress(Activity owner, Android.Widget.ProgressBar bar) { _owner = owner; _bar = bar; }
 
     public void Report(long value) { _value = value; Update(); }
     public void ReportAdd(long value) { _value += value; Update(); }
